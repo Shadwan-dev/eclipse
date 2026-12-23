@@ -1,0 +1,96 @@
+import { Achievement } from '@/types/gamification';
+
+export const achievements: Achievement[] = [
+  {
+    id: 'first_step',
+    title: 'Primer Paso Lunar',
+    description: 'Completa tu primera lección',
+    icon: '👣',
+    category: 'learning',
+    xpReward: 50,
+    requirements: {
+      type: 'lessons_completed',
+      value: 1,
+    },
+    unlocked: false,
+  },
+  {
+    id: 'curious_explorer',
+    title: 'Explorador Curioso',
+    description: 'Completa 5 lecciones',
+    icon: '🔍',
+    category: 'learning',
+    xpReward: 100,
+    requirements: {
+      type: 'lessons_completed',
+      value: 5,
+    },
+    unlocked: false,
+  },
+  {
+    id: 'lunar_master',
+    title: 'Maestro Lunar',
+    description: 'Completa todas las lecciones',
+    icon: '🎓',
+    category: 'mastery',
+    xpReward: 200,
+    requirements: {
+      type: 'lessons_completed',
+      value: 7,
+    },
+    unlocked: false,
+  },
+  {
+    id: 'quiz_champion',
+    title: 'Campeón de Quizzes',
+    description: 'Aprueba 3 quizzes con al menos 80 %',
+    icon: '🏆',
+    category: 'mastery',
+    xpReward: 150,
+    requirements: {
+      type: 'high_scores',
+      value: 3,
+    },
+    unlocked: false,
+  },
+  {
+    id: 'week_streak',
+    title: 'Racha de 7 Días',
+    description: 'Mantén una racha de 7 días de aprendizaje',
+    icon: '🔥',
+    category: 'streak',
+    xpReward: 100,
+    requirements: {
+      type: 'streak_days',
+      value: 7,
+    },
+    unlocked: false,
+  },
+  {
+    id: 'eclipse_watcher',
+    title: 'Observador de Eclipses',
+    description: 'Completa la lección de Eclipses',
+    icon: '🌞',
+    category: 'exploration',
+    xpReward: 75,
+    requirements: {
+      type: 'specific_lesson',
+      value: 1,
+      lessonId: 'eclipses',
+    },
+    unlocked: false,
+  },
+  {
+    id: 'xp_collector',
+    title: 'Coleccionista de XP',
+    description: 'Acumula 500 puntos de experiencia',
+    icon: '⭐',
+    category: 'special',
+    xpReward: 50,
+    requirements: {
+      type: 'xp_earned',
+      value: 500,
+    },
+    unlocked: false,
+  },
+];

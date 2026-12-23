@@ -1,43 +1,50 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        primary: 'var(--color-primary)',
-        secondary: 'var(--color-secondary)',
-        accent: 'var(--color-accent)',
-        dark: 'var(--color-dark)',
-        light: 'var(--color-light)',
+        cosmic: {
+          black: '#0B0B1A',
+          deep: '#1A103C',
+          purple: '#2D1B69',
+          indigo: '#4A2C8A',
+          star: '#F8F9FA',
+        },
+        lunar: {
+          light: '#F0F0F0',
+          dark: '#C0C0C0',
+          shadow: '#8A8A8A',
+          glow: '#FFF8E7',
+        },
+        border: {
+          DEFAULT: 'rgba(255,255,255,0.1)', // Define el color border aquí
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)'],
+        display: ['var(--font-playfair)'],
       },
       animation: {
         float: 'float 3s ease-in-out infinite',
-        'fade-in': 'fadeIn 0.5s ease-out',
-        'slide-up': 'slideUp 0.6s ease-out',
+        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'spin-slow': 'spin 20s linear infinite',
+        meteor: 'meteor 5s linear infinite',
       },
       keyframes: {
         float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-10px)' },
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-20px)' },
         },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
+        meteor: {
+          '0%': { transform: 'rotate(215deg) translateX(0px)', opacity: 1 },
+          '70%': { opacity: 1 },
+          '100%': { transform: 'rotate(215deg) translateX(-500px)', opacity: 0 },
         },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      boxShadow: {
-        soft: '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
-        medium: '0 10px 40px -10px rgba(0, 0, 0, 0.1)',
-        hard: '0 20px 60px -15px rgba(0, 0, 0, 0.15)',
       },
     },
   },

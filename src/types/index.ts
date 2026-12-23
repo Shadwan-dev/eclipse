@@ -1,102 +1,59 @@
-// Tipos para el sistema de tenants
-export interface TenantTheme {
-  primaryColor: string;
-  secondaryColor: string;
-  accentColor: string;
-  darkColor: string;
-  lightColor: string;
-  logo?: string;
-}
-
-export interface TenantContact {
-  phone: string;
-  email: string;
-  address: string;
-  social?: {
-    facebook?: string;
-    twitter?: string;
-    linkedin?: string;
-    instagram?: string;
-  };
-}
-
-export interface TenantSettings {
-  language: string;
-  currency: string;
-  timezone?: string;
-}
-
-export interface Tenant {
+export interface Lesson {
   id: string;
-  name: string;
-  slogan?: string;
-  description?: string;
-  theme: TenantTheme;
-  contact: TenantContact;
-  features: string[];
-  settings: TenantSettings;
-}
-
-// Tipos para componentes de UI
-export interface NavItem {
-  name: string;
-  href: string;
-  icon?: string;
-  children?: NavItem[];
-}
-
-export interface ServiceCard {
-  icon: string;
   title: string;
+  subtitle?: string;
   description: string;
-  features: string[];
-  color?: 'primary' | 'secondary' | 'accent';
+  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  duration: number; // en minutos
+  category: 'astronomia' | 'historia' | 'ciencia' | 'cultura' | 'exploracion';
+  image?: string;
+  objectives: string[];
+  prerequisites?: string[];
+  sections: LessonSection[];
+  quiz: Quiz;
+  activities?: Activity[];
+  /** Preguntas abiertas para indagar, argumentar y debatir en clase. */
+  inquiryQuestions?: string[];
+  /** Advertencia de seguridad que debe mostrarse antes del contenido. */
+  safetyNote?: string;
+  /** Fuentes y lecturas recomendadas para el docente. */
+  sources?: LessonSource[];
+  keyConcepts: string[];
 }
 
-export interface Project {
-  id: number;
+export interface LessonSource {
   title: string;
-  category: string;
-  description: string;
-  image: string;
-  tags: string[];
-  client: string;
-  results: string[];
+  url?: string;
 }
 
-export interface TeamMember {
-  name: string;
-  role: string;
-  image: string;
-  description: string;
-}
-
-export interface Testimonial {
-  id: number;
-  name: string;
-  position: string;
-  company: string;
+export interface LessonSection {
+  id: string;
+  title: string;
   content: string;
-  rating: number;
-  image: string;
-  project: string;
+  type: 'theory' | 'interactive' | 'video' | 'activity';
+  image?: string;
+  duration?: number;
 }
 
-export interface ContactFormData {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  service: string;
-  message: string;
+export interface Quiz {
+  questions: Question[];
+  passingScore?: number;
 }
 
-// Props para componentes
-export type ReactChildren = {
-  children: React.ReactNode;
-};
+export interface Question {
+  id: string;
+  question: string;
+  options: string[];
+  correct: number;
+  explanation?: string;
+  type: 'multiple-choice' | 'true-false';
+}
 
-export type SectionProps = {
-  className?: string;
-  id?: string;
-} & ReactChildren;
+export interface Activity {
+  id: string;
+  title: string;
+  description: string;
+  type: 'observation' | 'experiment' | 'research' | 'creative';
+  instructions: string[];
+  materials?: string[];
+}
