@@ -3,8 +3,8 @@
 import { achievements as initialAchievements } from '@/data/achievements';
 import { lessons } from '@/data/lessons';
 import { levels } from '@/data/levels';
-import { Achievement, Level } from '@/types/gamification';
 import { Lesson } from '@/types';
+import { Achievement, Level } from '@/types/gamification';
 import {
   createContext,
   ReactNode,
@@ -143,9 +143,7 @@ const computeStats = (state: AppProgressState): ProgressStats => {
     lessonsAttempted: attemptedEntries.length,
     quizzesPassed: completedEntries.length,
     highScores,
-    averageQuizScore: completedEntries.length
-      ? Math.round(scoreSum / completedEntries.length)
-      : 0,
+    averageQuizScore: completedEntries.length ? Math.round(scoreSum / completedEntries.length) : 0,
     estimatedMinutes,
     favoriteCategory,
     streak: state.streak,
@@ -176,7 +174,7 @@ const achievementMet = (
     case 'specific_lesson':
       return Boolean(
         achievement.requirements.lessonId &&
-          state.lessons[achievement.requirements.lessonId]?.completed
+        state.lessons[achievement.requirements.lessonId]?.completed
       );
     default:
       return false;
@@ -211,7 +209,7 @@ const applyAchievements = (
       history = [
         {
           id: makeId('achievement'),
-          type: 'achievement',
+          type: 'achievement' as const,
           title: achievement.title,
           icon: achievement.icon,
           date: unlockedAt,
@@ -228,9 +226,7 @@ const applyAchievements = (
   };
 };
 
-const parseOldLessonProgress = (
-  raw: string
-): Record<string, LessonProgress> => {
+const parseOldLessonProgress = (raw: string): Record<string, LessonProgress> => {
   const result: Record<string, LessonProgress> = {};
   try {
     const parsed = JSON.parse(raw) as Record<
@@ -366,9 +362,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
       const yesterday = new Date(now);
       yesterday.setDate(yesterday.getDate() - 1);
       streak =
-        previousState.lastActiveDate === localDateKey(yesterday)
-          ? previousState.streak + 1
-          : 1;
+        previousState.lastActiveDate === localDateKey(yesterday) ? previousState.streak + 1 : 1;
     }
 
     const updatedLesson: LessonProgress = {
@@ -378,7 +372,8 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
       attempts,
       lastAccessed: now.toISOString(),
       firstCompletedAt:
-        previousLesson?.firstCompletedAt ?? (wasCompleted || passed ? now.toISOString() : undefined),
+        previousLesson?.firstCompletedAt ??
+        (wasCompleted || passed ? now.toISOString() : undefined),
     };
 
     const withAttempt: AppProgressState = {
@@ -390,7 +385,7 @@ export const ProgressProvider = ({ children }: { children: ReactNode }) => {
       history: [
         {
           id: makeId('quiz'),
-          type: 'quiz',
+          type: 'quiz' as const,
           lessonId: lesson.id,
           lessonTitle: lesson.title,
           score,

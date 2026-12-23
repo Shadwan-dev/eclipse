@@ -1,10 +1,10 @@
 'use client';
 
 import { ButtonSize, ButtonVariant, getButtonClasses } from '@/components/ui/buttonStyles';
-import { motion } from 'framer-motion';
-import { ButtonHTMLAttributes, ReactNode } from 'react';
+import { HTMLMotionProps, motion } from 'framer-motion';
+import { ReactNode } from 'react';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {
   children: ReactNode;
   variant?: ButtonVariant;
   size?: ButtonSize;
@@ -42,7 +42,12 @@ export const Button = ({
         transition: { type: 'spring', stiffness: 300 },
       }}
       whileTap={{ scale: 0.95 }}
-      className={getButtonClasses({ variant, size, fullWidth, className: `${extraClasses} ${className}` })}
+      className={getButtonClasses({
+        variant,
+        size,
+        fullWidth,
+        className: `${extraClasses} ${className}`,
+      })}
       {...props}
     >
       <span
